@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينغ هومز • النسخة المطوّرة</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Almarai', 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2b37;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.night-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #d9e2ef; }
+        ::-webkit-scrollbar-thumb { background: #2a9d8f; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #21867a; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* الهيدر الجديد */
+        .new-header {
+            background: linear-gradient(145deg, #264653, #1e3b4a);
+            color: white;
+            padding: 70px 0 40px;
+            margin-bottom: 60px;
+            border-radius: 0 0 80px 80px;
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-header::before {
+            content: "🐾";
+            font-size: 300px;
+            position: absolute;
+            bottom: -80px;
+            left: -30px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            white-space: nowrap;
+        }
+
+        .new-header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #f4a26130, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-text h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .header-text h1 i {
+            color: #f4a261;
+            margin: 0 10px;
+            font-size: 3.5rem;
+        }
+
+        .header-text .sub {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px 35px;
+            border-radius: 80px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #f4a261;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* زر تسجيل الدخول */
+        .login-btn {
+            background: #f4a261;
+            color: #264653;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .login-btn:hover {
+            background: #2a9d8f;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        body.night-mode .login-btn {
+            background: #f4a261;
+            color: #0f172a;
+        }
+
+        /* نافذة تسجيل الدخول */
+        .login-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            z-index: 10002;
+            display: none;
+            width: 400px;
+            max-width: 90%;
+            border: 3px solid #2a9d8f;
+        }
+
+        .login-popup.show {
+            display: block;
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h3 {
+            font-size: 1.8rem;
+            color: #264653;
+        }
+
+        .close-login {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #2a9d8f;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #2a9d8f;
+        }
+
+        .login-submit {
+            width: 100%;
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .login-submit:hover {
+            background: #21867a;
+        }
+
+        .login-footer {
+            text-align: center;
+            color: #666;
+        }
+
+        .login-footer a {
+            color: #2a9d8f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        body.night-mode .login-popup {
+            background: #1e2f47;
+        }
+
+        body.night-mode .login-header h3 {
+            color: #f4a261;
+        }
+
+        body.night-mode .login-input {
+            background: #263445;
+            border-color: #f4a261;
+            color: white;
+        }
+
+        /* شريط التنقل */
+        .nav-tabs-wrapper {
+            margin: -30px auto 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(20px);
+            padding: 10px 15px;
+            border-radius: 70px;
+            box-shadow: 0 20px 35px -8px rgba(38, 70, 83, 0.2);
+            border: 1px solid rgba(255,255,255,0.6);
+            max-width: fit-content;
+            margin: 0 auto;
+        }
+
+        body.night-mode .nav-tabs {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: #2d3a5e;
+            box-shadow: 0 20px 35px -8px #0f172a;
+        }
+
+        .tab-link {
+            padding: 14px 25px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e2b37;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid transparent;
+        }
+
+        body.night-mode .tab-link {
+            color: #cbd5e1;
+        }
+
+        .tab-link i {
+            font-size: 1.2rem;
+            color: #2a9d8f;
+            transition: 0.3s;
+        }
+
+        .tab-link:hover {
+            background: #e9f0f9;
+            border-color: #2a9d8f;
+            transform: translateY(-2px);
+        }
+
+        .tab-link.active {
+            background: #2a9d8f;
+            color: white;
+            box-shadow: 0 10px 20px -5px #2a9d8f80;
+        }
+
+        .tab-link.active i {
+            color: white;
+        }
+
+        body.night-mode .tab-link:hover {
+            background: #1e2f47;
+            border-color: #f4a261;
+        }
+
+        body.night-mode .tab-link.active {
+            background: #f4a261;
+            color: #0f172a;
+        }
+
+        body.night-mode .tab-link.active i {
+            color: #0f172a;
+        }
+
+        /* شريط البحث */
+        .search-wrapper {
+            margin: 20px auto 40px;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 30px;
+            border-radius: 60px;
+            border: 2px solid #2a9d8f;
+            font-size: 1.1rem;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            padding-right: 30px;
+            padding-left: 60px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #f4a261;
+            box-shadow: 0 5px 25px rgba(42, 157, 143, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            color: #2a9d8f;
+            font-size: 1.5rem;
+        }
+
+        body.night-mode .search-input {
+            background: #1e2f47;
+            color: white;
+            border-color: #f4a261;
+        }
+
+        /* لوحة التحكم */
+        .smart-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-btn-modern {
+            width: 55px;
+            height: 55px;
+            border-radius: 30px;
+            background: white;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            font-size: 1.6rem;
+            color: #264653;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(42, 157, 143, 0.3);
+        }
+
+        .control-btn-modern:hover {
+            background: #2a9d8f;
+            color: white;
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px #2a9d8f70;
+        }
+
+        body.night-mode .control-btn-modern {
+            background: #1e2f47;
+            color: #f4a261;
+            border-color: #f4a261;
+        }
+
+        body.night-mode .control-btn-modern:hover {
+            background: #f4a261;
+            color: #0f172a;
+        }
+
+        .font-popup {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            background: white;
+            padding: 15px;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            display: none;
+            gap: 10px;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            border: 1px solid #2a9d8f;
+        }
+
+        .font-popup.show {
+            display: flex;
+        }
+
+        .font-option {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #264653;
+        }
+
+        .font-option:hover {
+            background: #2a9d8f;
+            color: white;
+        }
+
+        /* نافذة تحويل العملة */
+        .currency-popup {
+            position: absolute;
+            bottom: 210px;
+            left: 0;
+            width: 280px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            display: none;
+            overflow: hidden;
+            z-index: 10000;
+            border: 2px solid #2a9d8f;
+        }
+
+        .currency-popup.show {
+            display: block;
+        }
+
+        .currency-header {
+            background: linear-gradient(135deg, #2a9d8f, #21867a);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .currency-header h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-popup {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .currency-body {
+            padding: 20px;
+        }
+
+        .currency-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #e2e8f0;
+        }
+
+        .currency-option:hover {
+            background: #f0f9f8;
+            border-color: #2a9d8f;
+        }
+
+        .currency-option.active {
+            background: #2a9d8f20;
+            border-color: #2a9d8f;
+        }
+
+        .currency-symbol {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #264653;
+            min-width: 60px;
+        }
+
+        .currency-name {
+            color: #475569;
+        }
+
+        .currency-swap {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.5rem;
+            color: #2a9d8f;
+        }
+
+        .currency-rate {
+            background: #f8fafd;
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px dashed #2a9d8f;
+        }
+
+        .currency-rate p {
+            margin: 5px 0;
+            font-weight: 600;
+        }
+
+        .apply-currency {
+            width: 100%;
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .apply-currency:hover {
+            background: #21867a;
+            transform: scale(1.02);
+        }
+
+        body.night-mode .currency-popup {
+            background: #1e2f47;
+            border-color: #f4a261;
+        }
+
+        body.night-mode .currency-header {
+            background: linear-gradient(135deg, #f4a261, #e68a3e);
+        }
+
+        body.night-mode .currency-option {
+            border-color: #3a4b64;
+        }
+
+        body.night-mode .currency-option:hover {
+            background: #263445;
+        }
+
+        body.night-mode .currency-name {
+            color: #cbd5e1;
+        }
+
+        body.night-mode .currency-rate {
+            background: #263445;
+            color: #e2e8f0;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 100px;
+            left: 100px;
+            background: #2a9d8f;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 10001;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid white;
+        }
+
+        #toast i {
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+
+        body.night-mode #toast {
+            background: #f4a261;
+            color: #0f172a;
+            border-color: #0f172a;
+        }
+
+        /* زر واتساب عائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: 0.3s;
+            border: 3px solid white;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: #20b859;
+            color: white;
+        }
+
+        body.night-mode .whatsapp-float {
+            border-color: #f4a261;
+        }
+
+        /* زر العودة للأعلى */
+        #backToTop {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: #2a9d8f;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 9998;
+            transition: 0.3s;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        #backToTop:hover {
+            background: #f4a261;
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        body.night-mode #backToTop {
+            border-color: #f4a261;
+        }
+
+        /* قسم الصور */
+        .welcome-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0 20px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.2);
+            transition: 0.5s;
+            border: 3px solid white;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 30px -8px #2a9d8f80;
+        }
+
+        body.night-mode .gallery-image {
+            border-color: #f4a261;
+        }
+
+        /* قسم آراء العملاء */
+        .testimonials-section {
+            margin-top: 50px;
+        }
+
+        .testimonials-title {
+            font-size: 2.2rem;
+            color: #264653;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .testimonials-title i {
+            color: #f4a261;
+            margin: 0 10px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 1px solid #2a9d8f20;
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(42, 157, 143, 0.2);
+            border-color: #2a9d8f;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            color: #f4a261;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            background: #2a9d8f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .author-date {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        body.night-mode .testimonial-card {
+            background: #263445;
+            border-color: #f4a26140;
+        }
+
+        body.night-mode .testimonial-text {
+            color: #e2e8f0;
+        }
+
+        /* بطاقات المحتوى */
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+            margin: 60px 0;
+        }
+
+        .page-block {
+            background: white;
+            border-radius: 60px;
+            padding: 50px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(42, 157, 143, 0.2);
+            transition: 0.5s;
+            scroll-margin-top: 100px;
+        }
+
+        body.night-mode .page-block {
+            background: #1e2a3a;
+            border-color: #f4a26140;
+            box-shadow: 0 30px 50px -20px #00000080;
+        }
+
+        .page-block:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 60px -15px #26465360;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .header-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #2a9d8f, #21867a);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 15px 25px -8px #2a9d8f;
+            transform: rotate(5deg);
+            transition: 0.3s;
+        }
+
+        .page-block:hover .header-icon {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .block-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #264653;
+            letter-spacing: -0.5px;
+        }
+
+        body.night-mode .block-header h2 {
+            color: #f4f7fc;
+        }
+
+        .badge-new {
+            background: #f4a261;
+            color: #1e2b37;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1rem;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 2px solid white;
+            box-shadow: 0 5px 0 #b86d2c;
+        }
+
+        .services-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card-modern {
+            background: #f8fafd;
+            border-radius: 40px;
+            padding: 30px 25px;
+            transition: 0.4s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.night-mode .service-card-modern {
+            background: #263445;
+            border-color: #3a4b64;
+        }
+
+        .service-card-modern::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: #2a9d8f20;
+            border-radius: 50%;
+            transition: 0.5s;
+        }
+
+        .service-card-modern:hover::before {
+            width: 250px;
+            height: 250px;
+            background: #2a9d8f30;
+        }
+
+        .service-card-modern:hover {
+            transform: scale(1.02) translateY(-8px);
+            border-color: #2a9d8f;
+            box-shadow: 0 25px 30px -15px #2a9d8f70;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #2a9d8f;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card-modern h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1e2b37;
+        }
+
+        body.night-mode .service-card-modern h3 {
+            color: #f1f5f9;
+        }
+
+        .service-desc {
+            color: #475569;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        body.night-mode .service-desc {
+            color: #a0afc0;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .badge-feature {
+            background: #2a9d8f;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price-large {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #264653;
+        }
+
+        body.night-mode .price-large {
+            color: #f4a261;
+        }
+
+        /* جدول مقارنة الباقات */
+        .comparison-table {
+            margin-top: 50px;
+            background: #f8fafd;
+            border-radius: 40px;
+            padding: 30px;
+            border: 2px solid #2a9d8f40;
+        }
+
+        .comparison-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #264653;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #2a9d8f;
+            color: white;
+            padding: 18px 15px;
+            font-size: 1.2rem;
+        }
+
+        th:first-child {
+            border-radius: 0 30px 0 0;
+        }
+
+        th:last-child {
+            border-radius: 30px 0 0 0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #2a9d8f30;
+            text-align: center;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            background: #f0f7f5;
+        }
+
+        body.night-mode .comparison-table {
+            background: #263445;
+        }
+
+        body.night-mode td:first-child {
+            background: #1e2f47;
+            color: #f4a261;
+        }
+
+        /* خريطة الموقع */
+        .map-section {
+            margin: 80px 0 40px;
+            background: white;
+            border-radius: 60px;
+            padding: 40px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(42, 157, 143, 0.2);
+        }
+
+        .map-title {
+            font-size: 2rem;
+            color: #264653;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .map-title i {
+            color: #f4a261;
+            margin: 0 10px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border: 3px solid white;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        body.night-mode .map-section {
+            background: #1e2a3a;
+            border-color: #f4a26140;
+        }
+
+        body.night-mode .map-title {
+            color: #f4f7fc;
+        }
+
+        body.night-mode .map-container {
+            border-color: #f4a261;
+        }
+
+        /* الفوتر */
+        .new-footer {
+            background: #1e3b4a;
+            color: #e2e8f0;
+            padding: 80px 0 30px;
+            border-radius: 80px 80px 0 0;
+            margin-top: 100px;
+        }
+
+        body.night-mode .new-footer {
+            background: #0b1622;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: #f4a261;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .footer-col p {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-col i {
+            color: #2a9d8f;
+            font-size: 1.3rem;
+            width: 30px;
+        }
+
+        .social-wrap {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-wrap a {
+            color: white;
+            background: #2a9d8f40;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            border: 1px solid #2a9d8f;
+        }
+
+        .social-wrap a:hover {
+            background: #f4a261;
+            color: #0f172a;
+            transform: translateY(-8px);
+        }
+
+        .copy {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2a9d8f40;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .header-text h1 { font-size: 3rem; }
+            .nav-tabs { border-radius: 40px; }
+            .tab-link { padding: 12px 18px; font-size: 0.9rem; }
+            .page-block { padding: 30px; }
+            .block-header h2 { font-size: 2rem; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 20px; }
+            .header-stats { flex-wrap: wrap; justify-content: center; }
+            .tab-link span { display: none; }
+            .tab-link i { font-size: 1.6rem; }
+            .welcome-gallery { grid-template-columns: 1fr; }
+            .map-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header class="new-header">
+    <div class="container header-flex">
+        <div class="header-text">
+            <h1>
+                <i class="fas fa-paw"></i> لوفينغ هومز <i class="fas fa-paw"></i>
+            </h1>
+            <div class="sub">فندق الكلاب الفاخر | هونج كونج</div>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <button class="login-btn" id="loginBtn"><i class="fas fa-user"></i> تسجيل الدخول</button>
+            <div class="header-stats">
+                <div class="stat-item"><span class="stat-number">+950</span><span class="stat-label">عميل سعيد</span></div>
+                <div class="stat-item"><span class="stat-number">24/7</span><span class="stat-label">رعاية</span></div>
+                <div class="stat-item"><span class="stat-number">9</span><span class="stat-label">أجنحة فاخرة</span></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- نافذة تسجيل الدخول -->
+<div class="login-popup" id="loginPopup">
+    <div class="login-header">
+        <h3><i class="fas fa-paw"></i> تسجيل الدخول</h3>
+        <button class="close-login" id="closeLoginBtn">&times;</button>
+    </div>
+    <input type="text" class="login-input" placeholder="البريد الإلكتروني">
+    <input type="password" class="login-input" placeholder="كلمة المرور">
+    <button class="login-submit" onclick="alert('تم تسجيل الدخول (واجهة تجريبية)')">دخول</button>
+    <div class="login-footer">
+        <a href="#">نسيت كلمة المرور؟</a> | <a href="#">إنشاء حساب جديد</a>
+    </div>
+</div>
+
+<!-- التنقل -->
+<div class="container nav-tabs-wrapper">
+    <div class="nav-tabs" id="navTabs">
+        <a href="#home" class="tab-link active" data-target="home"><i class="fas fa-home"></i><span> الرئيسية</span></a>
+        <a href="#suites" class="tab-link" data-target="suites"><i class="fas fa-bed"></i><span> الأجنحة</span></a>
+        <a href="#park" class="tab-link" data-target="park"><i class="fas fa-tree"></i><span> المنتزه</span></a>
+        <a href="#health" class="tab-link" data-target="health"><i class="fas fa-heartbeat"></i><span> الصحة</span></a>
+        <a href="#food" class="tab-link" data-target="food"><i class="fas fa-utensils"></i><span> المطعم</span></a>
+        <a href="#spa" class="tab-link" data-target="spa"><i class="fas fa-spa"></i><span> السبا</span></a>
+        <a href="#training" class="tab-link" data-target="training"><i class="fas fa-graduation-cap"></i><span> التدريب</span></a>
+        <a href="#shop" class="tab-link" data-target="shop"><i class="fas fa-store"></i><span> المتجر</span></a>
+        <a href="#booking" class="tab-link" data-target="booking"><i class="fas fa-calendar-alt"></i><span> الباقات</span></a>
+    </div>
+</div>
+
+<!-- شريط البحث -->
+<div class="container search-wrapper">
+    <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن خدمة... (مثلاً: سبا، تدريب، جناح)">
+    <i class="fas fa-search search-icon"></i>
+</div>
+
+<!-- لوحة التحكم -->
+<div class="smart-controls">
+    <button class="control-btn-modern" id="nightModeBtn" title="الوضع الليلي"><i class="fas fa-moon"></i></button>
+    <div style="position:relative">
+        <button class="control-btn-modern" id="fontBtn" title="تحكم بالخط"><i class="fas fa-text-height"></i></button>
+        <div class="font-popup" id="fontPopup">
+            <button class="font-option" data-size="14px">صغير</button>
+            <button class="font-option" data-size="16px">متوسط</button>
+            <button class="font-option" data-size="18px">كبير</button>
+            <button class="font-option" data-size="20px">كبير جداً</button>
+        </div>
+    </div>
+    <button class="control-btn-modern" id="currencyBtn" title="تحويل العملة">
+        <i class="fas fa-coins"></i>
+    </button>
+    <div class="currency-popup" id="currencyPopup">
+        <div class="currency-header">
+            <h4><i class="fas fa-exchange-alt"></i> محول العملة</h4>
+            <button class="close-popup" id="closeCurrencyPopup">&times;</button>
+        </div>
+        <div class="currency-body">
+            <div class="currency-option active" data-currency="HKD">
+                <span class="currency-symbol">HK$</span>
+                <span class="currency-name">دولار هونج كونج</span>
+            </div>
+            <div class="currency-option" data-currency="JOD">
+                <span class="currency-symbol">د.أ</span>
+                <span class="currency-name">دينار أردني</span>
+            </div>
+            <div class="currency-swap">
+                <i class="fas fa-arrows-alt-h"></i>
+            </div>
+            <div class="currency-rate">
+                <p>1 HK$ = 0.096 JOD</p>
+                <p>1 JOD = 10.42 HK$</p>
+            </div>
+            <button class="apply-currency" id="applyCurrency">تطبيق</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast">
+    <i class="fas fa-check-circle"></i> تم تحويل العملة
+</div>
+
+<!-- زر واتساب عائم -->
+<a href="https://wa.me/85212345678" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- زر العودة للأعلى -->
+<div id="backToTop" title="العودة للأعلى">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- المحتوى -->
+<div class="container">
+    <div class="content-grid">
+
+        <!-- الصفحة 1: الرئيسية مع الصور وآراء العملاء -->
+        <div class="page-block" id="home">
+            <span class="badge-new">مرحباً بكم</span>
+            <div class="block-header">
+                <div class="header-icon"><i class="fas fa-dog"></i></div>
+                <h2>لوفينغ هومز • تجربة راقية</h2>
+            </div>
+            <p style="font-size:1.3rem; max-width:800px; margin-bottom:30px;">نقدم لأصدقائك الأوفياء إقامة فاخرة لا تنسى في هونج كونج، مع أحدث المرافق وأعلى معايير الرعاية.</p>
+            
+            <!-- صور -->
+            <div class="welcome-gallery">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كلب في فندق فاخر" class="gallery-image">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كلب سعيد" class="gallery-image">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كلاب تلعب" class="gallery-image">
+            </div>
+            <div class="welcome-gallery" style="margin-top:0;">
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كلب صغير" class="gallery-image">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كلب في سرير فاخر" class="gallery-image">
+                <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="منتزه للكلاب" class="gallery-image">
+            </div>
+
+            <!-- آراء العملاء -->
+            <div class="testimonials-section">
+                <h3 class="testimonials-title">
+                    <i class="fas fa-star"></i> 
+                    آراء عملائنا
+                    <i class="fas fa-star"></i>
+                </h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"أفضل فندق للكلاب في هونج كونج. كلبي ماكس استمتع كثيراً بالجناح الرئاسي والخدمة كانت ممتازة."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">أ</div>
+                            <div class="author-info">
+                                <span class="author-name">أحمد</span>
+                                <span class="author-date">منذ يومين</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"منتزه المغامرات رائع! كلبتي لونا قضت وقت ممتع مع المدربين المحترفين. أنصح به بشدة."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">س</div>
+                            <div class="author-info">
+                                <span class="author-name">سارة</span>
+                                <span class="author-date">منذ ٥ أيام</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"خدمة السبا كانت رائعة. كلبي عاد إلينا مسترخياً تماماً. الفندق نظيف والموظفين ودودين."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">م</div>
+                            <div class="author-info">
+                                <span class="author-name">محمد</span>
+                                <span class="author-date">منذ أسبوع</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 2: الأجنحة الفاخرة -->
+        <div class="page-block" id="suites">
+            <div class="block-header">
+                <div class="header-icon"><i class="fas fa-crown"></i></div>
+                <h2>الأجنحة الفاخرة</h2>
+            </div>
+            <div class="services-modern">
+                <div class="service-card-modern">
+                    <div class="card-icon"><i class="fas fa-crown"></i></div>
+                    <h3>الجناح الرئاسي</h3>
+                    <div class="service-desc">50م²، سرير ملكي، تكييف مستقل، تلفاز</div>
+                    <div class="meta-info">
+                        <span class="badge-feature">الأكثر طلباً</span>
+                        <span class="price-large">1,500 HK$</span>
+                    </div>
+                </div>
+                <div class="service-card-modern">
+                    <div class="card-icon"><i class="fas fa-star"></i></div>
+                    <h3>الجناح العائلي</h3>
+                    <div class="service-desc">مناسب لعائلتين من الكلاب + ألعاب</div>
+                    <div class="meta-info">
+                        <span class="price-large">2,200 HK$</span>
+                    </div>
+                </div>
+                <div class="service-card-modern">
+                    <div class="card-icon"><i class="fas fa-home"></i></div>
+                    <h3>الجناح الديلوكس</h3>
+                    <div class="service-desc">إطلالة على المدينة، شرفة خاصة</div>
+                    <div class="meta-info">
+                        <span class="price-large">1,200 HK$</span>
+                    </div>
+                </div>
+                <div class="service-card-modern">
+                    <div class="card-icon"><i class="fas fa-tree"></i></div>
+                    <h3>الجناح البانورامي</h3>
+                    <div class="service-desc">نوافذ زجاجية، منطقة لعب داخلية</div>
+                    <div class="meta-info">
+                        <span class="badge-feature">جديد</span>
+                        <span class="price-large">1,800 HK$</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 3: المنتزه والترفيه -->
+        <div class="page-block" id="park">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-tree"></i></div><h2>المنتزه والترفيه</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-water"></i></div><h3>حمام السباحة</h3><div class="service-desc">مسبح كلاب مع منزلقات مائية</div><div class="meta-info"><span class="badge-feature">مجاناً للنزلاء</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-futbol"></i></div><h3>ملعب الكرات</h3><div class="service-desc">أكبر ملعب كرات في هونج كونج</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-mountain"></i></div><h3>منتزه المغامرات</h3><div class="service-desc">1000م² مضمار عقبات</div><div class="meta-info"><span class="badge-feature">برفقة مدرب</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-music"></i></div><h3>حفلات الكلاب</h3><div class="service-desc">حفلات أسبوعية مع موسيقى هادئة</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 4: الرعاية الصحية -->
+        <div class="page-block" id="health">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-heartbeat"></i></div><h2>الرعاية الصحية</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-stethoscope"></i></div><h3>عيادة بيطرية</h3><div class="service-desc">أطباء على مدار الساعة</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-syringe"></i></div><h3>برنامج التطعيمات</h3><div class="service-desc">تحت إشراف طبي</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-bone"></i></div><h3>علاج طبيعي</h3><div class="service-desc">تأهيل للكلاب الكبيرة</div><div class="meta-info"><span class="badge-feature">بتوصية الطبيب</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-clock"></i></div><h3>مراقبة 24/7</h3><div class="service-desc">كاميرات وفريق تمريض</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 5: التغذية والمطعم -->
+        <div class="page-block" id="food">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-utensils"></i></div><h2>التغذية والمطعم</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-chef-hat"></i></div><h3>مطعم الذواقة</h3><div class="service-desc">قائمة طعام بإشراف طاهٍ متخصص</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-carrot"></i></div><h3>وجبات عضوية</h3><div class="service-desc">مكونات طازجة يومياً</div><div class="meta-info"><span class="badge-feature">صحي 100%</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-birthday-cake"></i></div><h3>كعكات خاصة</h3><div class="service-desc">لأعياد الميلاد</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-tint"></i></div><h3>محطة مياه معدنية</h3><div class="service-desc">في جميع الأجنحة</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 6: السبا والجمال -->
+        <div class="page-block" id="spa">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-spa"></i></div><h2>السبا والجمال</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-cut"></i></div><h3>صالون قص الشعر</h3><div class="service-desc">تصفيف بأحدث الصيحات</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-bath"></i></div><h3>حمام بخار</h3><div class="service-desc">زيوت عطرية</div><div class="meta-info"><span class="badge-feature">استرخاء تام</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-hand-sparkles"></i></div><h3>تدليك استوائي</h3><div class="service-desc">لتخفيف التوتر</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-paint-brush"></i></div><h3>طلاء الأظافر</h3><div class="service-desc">ألوان طبيعية آمنة</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 7: التدريب والتعليم -->
+        <div class="page-block" id="training">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-graduation-cap"></i></div><h2>التدريب والتعليم</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-dog"></i></div><h3>مدرسة الطاعة</h3><div class="service-desc">برامج مع مدربين معتمدين</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-theater-masks"></i></div><h3>تدريب السلوك</h3><div class="service-desc">تعديل المشكلات السلوكية</div><div class="meta-info"><span class="badge-feature">استشارة فردية</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-swimmer"></i></div><h3>دروس السباحة</h3><div class="service-desc">للمبتدئين والمحترفين</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-puzzle-piece"></i></div><h3>ألعاب ذكاء</h3><div class="service-desc">تدريبات ذهنية</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 8: متجر المنتجات -->
+        <div class="page-block" id="shop">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-store"></i></div><h2>متجر المنتجات</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-tshirt"></i></div><h3>ملابس وإكسسوارات</h3><div class="service-desc">تشكيلة فاخرة</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-drumstick-bite"></i></div><h3>مقرمشات طبيعية</h3><div class="service-desc">وجبات خفيفة صحية</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-bed"></i></div><h3>أسرة ومنتجات</h3><div class="service-desc">عالية الجودة</div><div class="meta-info"><span class="badge-feature">توصيل للمنزل</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-tag"></i></div><h3>هدايا تذكارية</h3><div class="service-desc">حصرية من هونج كونج</div></div>
+            </div>
+        </div>
+
+        <!-- الصفحة 9: الحجوزات والباقات مع جدول المقارنة -->
+        <div class="page-block" id="booking">
+            <div class="block-header"><div class="header-icon"><i class="fas fa-calendar-alt"></i></div><h2>الحجوزات والباقات</h2></div>
+            <div class="services-modern">
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-gem"></i></div><h3>الباقة الذهبية</h3><div class="service-desc">7 ليالٍ في الرئاسي + سبا + 3 وجبات</div><div class="meta-info"><span class="badge-feature">الأفضل مبيعاً</span><span class="price-large">12,500 HK$</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-star"></i></div><h3>الباقة الفضية</h3><div class="service-desc">5 ليالٍ في ديلوكس + 5 جلسات تدريب</div><div class="meta-info"><span class="price-large">7,800 HK$</span></div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-calendar-check"></i></div><h3>حجز يومي</h3><div class="service-desc">مرونة في الحجز والتمديد</div></div>
+                <div class="service-card-modern"><div class="card-icon"><i class="fas fa-gift"></i></div><h3>عروض خاصة</h3><div class="service-desc">خصومات للمقيمين وعروض العضوية</div></div>
+            </div>
+
+            <!-- جدول مقارنة الباقات -->
+            <div class="comparison-table">
+                <h3 class="comparison-title">مقارنة الباقات</h3>
+                <table>
+                    <tr>
+                        <th>الميزة</th>
+                        <th>الباقة الذهبية</th>
+                        <th>الباقة الفضية</th>
+                        <th>حجز يومي</th>
+                    </tr>
+                    <tr>
+                        <td>المدة</td>
+                        <td>7 ليالٍ</td>
+                        <td>5 ليالٍ</td>
+                        <td>ليلة واحدة</td>
+                    </tr>
+                    <tr>
+                        <td>السعر</td>
+                        <td>12,500 HK$</td>
+                        <td>7,800 HK$</td>
+                        <td>1,500 HK$</td>
+                    </tr>
+                    <tr>
+                        <td>الخدمات</td>
+                        <td>سبا + 3 وجبات</td>
+                        <td>5 جلسات تدريب</td>
+                        <td>خدمة أساسية</td>
+                    </tr>
+                    <tr>
+                        <td>الإلغاء المجاني</td>
+                        <td>✓ 48 ساعة</td>
+                        <td>✓ 24 ساعة</td>
+                        <td>✗</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- قسم الخريطة -->
+<div class="container">
+    <div class="map-section">
+        <h3 class="map-title">
+            <i class="fas fa-map-marker-alt"></i> 
+            موقع الفندق في هونج كونج
+            <i class="fas fa-map-marker-alt"></i>
+        </h3>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.908297893482!2d114.16953631537258!3d22.27928594931747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3404006356e1a9df%3A0x52f1a9c5d2e9c1a!2sCentral%2C%20Hong%20Kong!5e0!3m2!1sen!2s!4v1651234567890!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- الفوتر -->
+<footer class="new-footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4><i class="fas fa-paw"></i> لوفينغ هومز</h4>
+                <p>فندق الكلاب الفاخر في هونج كونج نقدم الرعاية والحب لأصدقائك الأوفياء.</p>
+            </div>
+            <div class="footer-col">
+                <h4>الاتصال</h4>
+                <p><i class="fas fa-map-marker-alt"></i> هونج كونج - سنترال</p>
+                <p><i class="fas fa-phone"></i> +852 1234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@lovinghomes.hk</p>
+            </div>
+            <div class="footer-col">
+                <h4>الدوام</h4>
+                <p><i class="fas fa-clock"></i> يومياً: 24/7</p>
+                <p><i class="fas fa-clock"></i> الاستقبال: 24 ساعة</p>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل اجتماعي</h4>
+                <div class="social-wrap">
+                    <a href="https://web.facebook.com/muthna.jarwan.2025"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/its_m10l/"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copy">
+            <p>© 2025 لوفينغ هومز - جميع الحقوق محفوظة. هونج كونج</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    (function() {
+        // نظام التنقل (tabs)
+        const tabs = document.querySelectorAll('.tab-link');
+        const sections = {
+            home: document.getElementById('home'),
+            suites: document.getElementById('suites'),
+            park: document.getElementById('park'),
+            health: document.getElementById('health'),
+            food: document.getElementById('food'),
+            spa: document.getElementById('spa'),
+            training: document.getElementById('training'),
+            shop: document.getElementById('shop'),
+            booking: document.getElementById('booking')
+        };
+
+        function activateTab(targetId) {
+            tabs.forEach(t => t.classList.remove('active'));
+            const activeTab = document.querySelector(`.tab-link[data-target="${targetId}"]`);
+            if (activeTab) activeTab.classList.add('active');
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.dataset.target;
+                if (target && sections[target]) {
+                    sections[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    activateTab(target);
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            for (let [key, section] of Object.entries(sections)) {
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 200 && rect.bottom >= 200) {
+                        current = key;
+                        break;
+                    }
+                }
+            }
+            if (current) activateTab(current);
+        });
+
+        // الوضع الليلي
+        const nightBtn = document.getElementById('nightModeBtn');
+        nightBtn.addEventListener('click', function() {
+            document.body.classList.toggle('night-mode');
+            this.innerHTML = document.body.classList.contains('night-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // تكبير الخط
+        const fontBtn = document.getElementById('fontBtn');
+        const fontPopup = document.getElementById('fontPopup');
+        fontBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fontPopup.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!fontPopup.contains(e.target) && e.target !== fontBtn) {
+                fontPopup.classList.remove('show');
+            }
+        });
+
+        const fontOptions = document.querySelectorAll('.font-option');
+        fontOptions.forEach(opt => {
+            opt.addEventListener('click', () => {
+                const size = opt.dataset.size;
+                document.body.style.fontSize = size;
+                fontPopup.classList.remove('show');
+            });
+        });
+
+        // تحويل العملة مع Toast
+        const currencyBtn = document.getElementById('currencyBtn');
+        const currencyPopup = document.getElementById('currencyPopup');
+        const closeCurrencyPopup = document.getElementById('closeCurrencyPopup');
+        const currencyOptions = document.querySelectorAll('.currency-option');
+        const applyCurrency = document.getElementById('applyCurrency');
+        const toast = document.getElementById('toast');
+        
+        let currentCurrency = 'HKD';
+        
+        function showToast(message) {
+            toast.style.display = 'block';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+        
+        currencyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currencyPopup.classList.toggle('show');
+        });
+        
+        closeCurrencyPopup.addEventListener('click', () => {
+            currencyPopup.classList.remove('show');
+        });
+        
+        currencyOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                currencyOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                currentCurrency = this.dataset.currency;
+            });
+        });
+        
+        applyCurrency.addEventListener('click', function() {
+            const priceElements = document.querySelectorAll('.price-large, .stat-number:first-child');
+            
+            priceElements.forEach(el => {
+                let originalText = el.innerText;
+                let originalValue = parseFloat(originalText.replace(/[^0-9.-]+/g, '').replace(',', ''));
+                
+                if (isNaN(originalValue)) return;
+                
+                if (currentCurrency === 'JOD') {
+                    let jodValue = (originalValue * 0.096).toFixed(2);
+                    el.innerText = originalText.replace(originalValue.toLocaleString(), jodValue).replace('HK$', 'د.أ');
+                } else {
+                    if (originalText.includes('د.أ')) {
+                        let hkdValue = Math.round(originalValue * 10.42);
+                        el.innerText = originalText.replace(originalValue.toLocaleString(), hkdValue.toLocaleString()).replace('د.أ', 'HK$');
+                    }
+                }
+            });
+            
+            currencyPopup.classList.remove('show');
+            showToast(`تم تحويل العملة إلى ${currentCurrency === 'JOD' ? 'الدينار الأردني' : 'دولار هونج كونج'}`);
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!currencyPopup.contains(e.target) && e.target !== currencyBtn) {
+                currencyPopup.classList.remove('show');
+            }
+        });
+
+        // وظيفة البحث
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                let searchText = this.value.toLowerCase();
+                let cards = document.querySelectorAll('.service-card-modern');
+                
+                cards.forEach(card => {
+                    let title = card.querySelector('h3').innerText.toLowerCase();
+                    let desc = card.querySelector('.service-desc').innerText.toLowerCase();
+                    
+                    if (title.includes(searchText) || desc.includes(searchText) || searchText === '') {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // زر العودة للأعلى
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // تسجيل الدخول
+        const loginBtn = document.getElementById('loginBtn');
+        const loginPopup = document.getElementById('loginPopup');
+        const closeLoginBtn = document.getElementById('closeLoginBtn');
+        
+        loginBtn.addEventListener('click', () => {
+            loginPopup.classList.add('show');
+        });
+        
+        closeLoginBtn.addEventListener('click', () => {
+            loginPopup.classList.remove('show');
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === loginPopup) {
+                loginPopup.classList.remove('show');
+            }
+        });
+
+        // تفعيل التبويب النشط عند تحميل الصفحة بالهاش
+        if (window.location.hash) {
+            const id = window.location.hash.substring(1);
+            if (sections[id]) {
+                setTimeout(() => sections[id].scrollIntoView({ behavior: 'smooth' }), 300);
+                activateTab(id);
+            }
+        }
+    })();
+</script>
+</body>
+</html>
